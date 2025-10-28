@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text to Speech</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            text-align: center;
+        }
+        textarea {
+            width: 90%;
+            height: 100px;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        button {
+            font-size: 16px;
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Text to Speech</h1>
+    <textarea id="text" placeholder="Enter text to speak..."></textarea><br>
+    <button id="speakButton">Speak</button>
+    <button id="stopButton">Stop</button>
+    <script>
+        // Check if the browser supports speech synthesis
+        if (!('speechSynthesis' in window)) {
+            alert("Sorry, your browser does not support Text-to-Speech.");
+        }
+
+        const synth = window.speechSynthesis; // Speech synthesis instance
+        const speakButton = document.getElementById("speakButton");
+        const stopButton = document.getElementById("stopButton");
+        const textArea = document.getElementById("text");
+
+        // Speak function
+        speakButton.addEventListener("click", () => {
+            const text = textArea.value.trim();
+            if (text === "") {
+                alert("Please enter some text to speak.");
+                return;
+            }
+
+            // Create a SpeechSynthesisUtterance instance
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = 1; // Speed of speech (0.1 to 10)
+            utterance.pitch = 1; // Pitch (0 to 2)
+            utterance.volume = 1; // Volume (0 to 1)
+
+            // Speak the text
+            synth.speak(utterance);
+        });
+
+        // Stop function
+        stopButton.addEventListener("click", () => {
+            if (synth.speaking) {
+                synth.cancel(); // Stop any ongoing speech
+            }
+        });
+    </script>
+</body>
+</html>

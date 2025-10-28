@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speech Converter</title>
+    <style>
+           @keyframes changeColor {
+            0% { background-color: red; }
+            25% { background-color: blue; }
+            50% { background-color: green; }
+            75% { background-color: yellow; }
+            100% { background-color: red; }
+        }
+
+        btn{
+            
+            text-align: center;
+            border: 2px solid black;
+            animation: changeColor 5s infinite; /* Changes color every 5 seconds */
+        }
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+            padding: 50px;
+        }
+        h1 {
+            color: #333;
+        }
+        textarea {
+            width: 80%;
+            height: 100px;
+            padding: 10px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            resize: none;
+        }
+        .btn {
+            display: inline-block;
+            margin: 10px;
+            padding: 15px 25px;
+            font-size: 18px;
+            color: #fff;
+            background: linear-gradient(to right, #007BFF, #00C3FF);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn:hover {
+            background: linear-gradient(to right, #0056b3, #0099cc);
+        }
+        .btn:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body >
+   
+
+    <h1>Speech to Text & Text to Speech</h1>
+    
+   
+    <br>
+    <a href="tts.html">
+    <button class="btn" >🔊 Text to Speech</button>
+</a>
+<a href="stt.html">    
+    <button class="btn" >🎙️ Speech to Text</button>
+</a>
+    
+
+</body>
+</html>

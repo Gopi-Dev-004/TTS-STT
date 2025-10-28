@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speech Converter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+            padding: 50px;
+        }
+        h1 {
+            color: #333;
+        }
+        textarea {
+            width: 80%;
+            height: 100px;
+            padding: 10px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            resize: none;
+        }
+        .btn {
+            display: inline-block;
+            margin: 10px;
+            padding: 15px 25px;
+            font-size: 18px;
+            color: #fff;
+            background: linear-gradient(to right, #007BFF, #00C3FF);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn:hover {
+            background: linear-gradient(to right, #0056b3, #0099cc);
+        }
+        .btn:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Speech to Text & Text to Speech</h1>
+    
+    <br>
+    
+    <button class="btn" href="tts.html" >🔊 Text to Speech</button>
+    <button class="btn" href="stt.html">🎙️ Speech to Text</button>
+
+    <script>
+        // Text to Speech Function
+        function textToSpeech() {
+            let text = document.getElementById("text").value;
+            if (text.trim() !== "") {
+                let speech = new SpeechSynthesisUtterance(text);
+                speech.lang = "en-US"; // Set language
+                window.speechSynthesis.speak(speech);
+            } else {
+                alert("Please enter some text.");
+            }
+        }
+
+        // Speech to Text Function
+        function speechToText() {
+            let recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+            recognition.lang = "en-US";
+            recognition.start();
+
+            recognition.onresult = function(event) {
+                document.getElementById("text").value = event.results[0][0].transcript;
+            };
+
+            recognition.onerror = function(event) {
+                alert("Speech recognition error: " + event.error);
+            };
+        }
+    </script>
+
+</body>
+</html>
+
+
+
+
